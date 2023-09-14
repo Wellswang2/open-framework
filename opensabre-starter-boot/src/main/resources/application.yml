@@ -21,11 +21,16 @@ spring:
 # 优雅停机
 server:
   shutdown: graceful
+# 配置项加密密钥默认配置
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:Pa55w0rd@opensabre}
 # opensabre framework配置
 opensabre:
   sensitive:
     log:
-      enabled: true # 日志脱敏开发打开
+      enabled: false # 日志脱敏开关，默认关闭
+      rules: mobile,idCard,phone
   rest:
     result:
       framework:
@@ -41,4 +46,3 @@ logging:
   file:
     path: logs/
   config: classpath:logback-opensabre.xml
-
